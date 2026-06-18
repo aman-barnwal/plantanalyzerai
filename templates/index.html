@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Plant Doctor AI</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌱 Plant Doctor AI</h1>
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
+        <input type="file"
+               name="image"
+               required>
+
+        <button type="submit">
+            Analyze Plant
+        </button>
+
+    </form>
+
+    {% if image %}
+
+    <img src="/{{ image }}"
+         class="plant-image">
+
+    {% endif %}
+
+    {% if result %}
+
+    <div class="result">
+
+        <pre>{{ result }}</pre>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
